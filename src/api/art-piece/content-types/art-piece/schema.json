@@ -1,0 +1,84 @@
+{
+  "kind": "collectionType",
+  "collectionName": "art_pieces",
+  "info": {
+    "singularName": "art-piece",
+    "pluralName": "art-pieces",
+    "displayName": "Art Piece "
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "gallery_images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "dimensions": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "artist": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::artist.artist",
+      "inversedBy": "art_pieces"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "art_pieces"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "technique": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "string"
+    }
+  }
+}
